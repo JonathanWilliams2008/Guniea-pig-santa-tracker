@@ -3,15 +3,12 @@ import styles from './DestinationNews.module.css';
 
 export interface DestinationNewsProps {
   stop: RouteStop;
+  /** Generated arrival news text once the stop has been reached, or a plain preview description beforehand. */
+  text: string;
   onClose: () => void;
 }
 
-/**
- * Shows a selected destination's info. Currently displays the stop's plain
- * description; a later phase swaps the body for generated, templated news
- * copy without changing this component's shape.
- */
-export function DestinationNews({ stop, onClose }: DestinationNewsProps) {
+export function DestinationNews({ stop, text, onClose }: DestinationNewsProps) {
   return (
     <div className={styles.panel} role="dialog" aria-label={`News from ${stop.city}`}>
       <div className={styles.header}>
@@ -22,7 +19,7 @@ export function DestinationNews({ stop, onClose }: DestinationNewsProps) {
           ✕
         </button>
       </div>
-      <p className={styles.body}>{stop.description}</p>
+      <p className={styles.body}>{text}</p>
     </div>
   );
 }

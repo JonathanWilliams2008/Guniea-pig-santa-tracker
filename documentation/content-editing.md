@@ -43,9 +43,58 @@ after any such change.
 
 ## Characters, events and news
 
-Character profiles, event definitions and news templates will live under
+Character profiles, event definitions and news templates live under
 `src/data/characters/`, `src/data/events/` and `src/data/news/`
-respectively (added in a later development phase) — each a plain
-TypeScript data file, edited directly (no generator script needed, since
-there's no derived timing to recompute). This section will be expanded
-once those are in place.
+respectively — each a plain TypeScript data file, edited directly (no
+generator script needed, since there's no derived timing to recompute).
+
+### Characters
+
+Edit `src/data/characters/characters.ts`. Each `Character` needs an `id`
+(used elsewhere to reference it, e.g. an event's `characterId`), `name`,
+`role`, `biography`, `funFacts`, `personality`, an `imageAssetKey`
+pointing at an entry in `src/config/assetManifest.ts`, a `displayOrder`
+and `isActive` (set `false` to hide a character without deleting it).
+They're shown in `CountdownView`'s "Meet the crew" section.
+
+### Events
+
+Edit `src/data/events/events.ts`. Each `TrackerEvent` fires at a point
+determined by its `trigger`:
+
+- `'routeStop'` — `triggerValue` is a route stop `id` (from
+  `src/data/route/route.ts`); the event fires at that stop's arrival time.
+- `'journeyOffset'` — `triggerValue` is a literal number of elapsed
+  seconds.
+- `'milestone'` — currently only `'halfway'` is recognised (fires at
+  `totalDurationSeconds / 2`).
+
+Set `descriptionTemplate` to the `id` of a matching entry in
+`src/data/news/templates.ts` (triggerType `'event'` or `'milestone'`),
+optionally `characterId` (must match a character's `id`) to fill
+`{characterName}`, and `statisticEffects` to nudge a statistic (e.g.
+reindeer snacks) beyond its baseline formula.
+
+Round-number "Nth country/city visited" and "X presents delivered"
+milestones don't need hand-authored events — they're generated
+automatically by `src/services/events/milestoneEvents.ts` by scanning the
+route. Add more thresholds by extending the `*_MILESTONE_THRESHOLDS`
+arrays there; no other code needs to change.
+
+### News templates
+
+Edit `src/data/news/templates.ts`. Arrival templates (`triggerType:
+'arrival'`) are assigned to every real-city stop deterministically (by
+`src/services/news/arrivalNews.ts`, hashing the stop's `id`), cycling
+through variants so repeated phrasing is avoided — add more variants
+there to increase variety. Event/milestone templates are matched 1:1
+against a `TrackerEvent`'s `descriptionTemplate` field; add a new
+template with a matching `id` whenever you add a new kind of event.
+Placeholders are plain `{variableName}` tokens filled in by
+`src/services/news/fillTemplate.ts` — an unmatched placeholder renders as
+an empty string, so keep each template's `variables` list accurate.
+
+The combined, deterministic "breaking news" feed shown on the live view
+(`src/services/news/generateNewsFeed.ts`) recomputes from scratch on every
+call — there's no persisted state to go stale or get out of sync between
+visitors.

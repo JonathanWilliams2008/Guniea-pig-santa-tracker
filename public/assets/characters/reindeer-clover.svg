@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Clover the reindeer guinea pig">
+  <rect width="160" height="160" rx="16" fill="#13315c"/>
+  <ellipse cx="80" cy="108" rx="42" ry="32" fill="#8a5a2b"/>
+  <ellipse cx="80" cy="66" rx="32" ry="27" fill="#b5804a"/>
+  <path d="M56 46 L46 24 M58 44 L52 30 M104 46 L114 24 M102 44 L108 30" stroke="#5a3b1c" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="68" cy="64" r="4" fill="#1a1a1a"/>
+  <circle cx="92" cy="64" r="4" fill="#1a1a1a"/>
+  <circle cx="80" cy="78" r="6" fill="#c1272d"/>
+  <circle cx="60" cy="90" r="3" fill="#f7f9fc"/>
+  <circle cx="100" cy="94" r="3" fill="#f7f9fc"/>
+</svg>

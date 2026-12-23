@@ -20,7 +20,7 @@ export interface NewsContext {
   nextCity?: string;
   milestone?: string;
   eventTitle?: string;
-  presentsDelivered?: number;
+  presentsDelivered?: string | number;
   reindeerStat?: string;
   [key: string]: string | number | undefined;
 }

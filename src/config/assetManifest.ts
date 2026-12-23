@@ -8,10 +8,10 @@ import type { AssetManifest } from '../types';
 export const assetManifest: AssetManifest = {
   characters: {
     santa: '/assets/characters/santa-guinea-pig.svg',
-    reindeerDasher: '/assets/characters/reindeer-biscuit.svg',
-    reindeerDancer: '/assets/characters/reindeer-clover.svg',
-    reindeerPrancer: '/assets/characters/reindeer-pepper.svg',
-    reindeerVixen: '/assets/characters/reindeer-nibbles.svg',
+    reindeerBiscuit: '/assets/characters/reindeer-biscuit.svg',
+    reindeerClover: '/assets/characters/reindeer-clover.svg',
+    reindeerPepper: '/assets/characters/reindeer-pepper.svg',
+    reindeerNibbles: '/assets/characters/reindeer-nibbles.svg',
   },
   markers: {
     sleigh: '/assets/markers/sleigh-marker.svg',

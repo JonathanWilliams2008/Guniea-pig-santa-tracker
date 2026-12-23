@@ -1,14 +1,8 @@
 import type { RouteStop, StatisticsProjection, StatisticsSnapshot, TrackingState } from '../../types';
 import { haversineDistanceKm } from '../../utils/geo';
+import { isRealCityStop } from '../../utils/routeHelpers';
 import { computeTrackingState } from '../tracking';
 import { statisticsRules } from './statisticsRules';
-
-/** The country code used for the North Pole departure/return bookend stops — excluded from city/country counts. */
-const NORTH_POLE_COUNTRY_CODE = 'XN';
-
-function isRealCityStop(stop: RouteStop): boolean {
-  return stop.countryCode !== NORTH_POLE_COUNTRY_CODE;
-}
 
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
