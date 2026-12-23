@@ -62,7 +62,7 @@ export const characters: Character[] = [
     name: 'Nibbles',
     role: 'Snack Logistics Officer',
     biography:
-      'Nibbles is responsible for provisioning every reindeer snack break, a job she takes with the gravity of a national security briefing. He is very fat.',
+      'Nibbles is responsible for provisioning every reindeer snack break, a job he takes with the gravity of a national security briefing. He is very fat.',
     funFacts: ['Maintains a spreadsheet of hay quality by country.', 'Only likes people who feed him.'],
     personality: 'Organised, opinionated, allergic to running out of snacks.',
     imageAssetKey: 'characters.reindeerNibbles',
