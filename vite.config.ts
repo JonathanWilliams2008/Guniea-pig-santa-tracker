@@ -11,6 +11,13 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   base: process.env.BASE_PATH ?? '/guniea-pig-santa-tracker/',
+  // mapbox-gl is an inherently large, lazy-loaded chunk (see LiveView's
+  // dynamic import of TrackerMap) that never ships with the
+  // countdown/completed pages — raise the warning threshold rather than
+  // chase an unavoidable dependency size.
+  build: {
+    chunkSizeWarningLimit: 2200,
+  },
   test: {
     environment: 'jsdom',
     globals: true,

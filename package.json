@@ -21,8 +21,8 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
+    "@types/geojson": "^7946.0.16",
     "@types/luxon": "^3.4.2",
-    "@types/mapbox-gl": "^3.4.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

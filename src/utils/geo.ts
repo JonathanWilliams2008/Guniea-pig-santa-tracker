@@ -74,3 +74,28 @@ export function interpolateGreatCircle(a: GeoPosition, b: GeoPosition, fraction:
 
   return { latitude: toDegrees(lat), longitude: toDegrees(lon) };
 }
+
+/**
+ * Adjusts a sequence of positions so consecutive longitudes never jump by
+ * more than 180 degrees, by adding/subtracting multiples of 360 as needed.
+ *
+ * Plain GeoJSON LineStrings drawn with raw -180..180 longitudes render as a
+ * (wrong) line spanning almost the entire map width whenever the path
+ * crosses the International Date Line, because the renderer has no way to
+ * know the "short way across" was intended. Unwrapping first keeps the line
+ * continuous and visually correct; the resulting longitudes may fall
+ * outside [-180, 180], which map renderers handle correctly.
+ */
+export function unwrapLongitudes(points: GeoPosition[]): GeoPosition[] {
+  if (points.length === 0) return [];
+
+  const result: GeoPosition[] = [{ ...points[0] }];
+  for (let i = 1; i < points.length; i++) {
+    const prevLon = result[i - 1].longitude;
+    let lon = points[i].longitude;
+    while (lon - prevLon > 180) lon -= 360;
+    while (lon - prevLon < -180) lon += 360;
+    result.push({ latitude: points[i].latitude, longitude: lon });
+  }
+  return result;
+}

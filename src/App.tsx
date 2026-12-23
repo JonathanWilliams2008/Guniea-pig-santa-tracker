@@ -12,7 +12,9 @@ function App() {
   const trackingState = useTrackingState(route, status.elapsedSeconds, totalDurationSeconds);
 
   if (status.phase === 'countdown') return <CountdownView status={status} />;
-  if (status.phase === 'live') return <LiveView trackingState={trackingState} />;
+  if (status.phase === 'live') {
+    return <LiveView trackingState={trackingState} route={route} journeyWindow={status.window} />;
+  }
   return <CompletedView status={status} />;
 }
 

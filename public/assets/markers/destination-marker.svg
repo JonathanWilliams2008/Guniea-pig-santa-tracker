@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Destination marker">
+  <path d="M12 2C7 2 3 6 3 11c0 7 9 11 9 11s9-4 9-11c0-5-4-9-9-9z" fill="#2e8b57" stroke="#163f2a" stroke-width="1"/>
+  <circle cx="12" cy="11" r="3.4" fill="#f7f9fc"/>
+</svg>

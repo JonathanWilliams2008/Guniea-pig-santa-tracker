@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { haversineDistanceKm, interpolateGreatCircle } from './geo';
+import { haversineDistanceKm, interpolateGreatCircle, unwrapLongitudes } from './geo';
 
 describe('haversineDistanceKm', () => {
   it('returns 0 for identical points', () => {
@@ -58,5 +58,40 @@ describe('interpolateGreatCircle', () => {
     expect(Number.isFinite(mid.latitude)).toBe(true);
     expect(Number.isFinite(mid.longitude)).toBe(true);
     expect(mid.latitude).toBeGreaterThan(88);
+  });
+});
+
+describe('unwrapLongitudes', () => {
+  it('leaves a path with no date-line crossing unchanged', () => {
+    const points = [
+      { latitude: 0, longitude: 10 },
+      { latitude: 0, longitude: 20 },
+      { latitude: 0, longitude: 30 },
+    ];
+    expect(unwrapLongitudes(points)).toEqual(points);
+  });
+
+  it('unwraps a westward crossing so the path stays continuous', () => {
+    const points = [
+      { latitude: 10, longitude: -175 },
+      { latitude: 10, longitude: 178 },
+    ];
+    const result = unwrapLongitudes(points);
+    expect(result[0].longitude).toBe(-175);
+    expect(result[1].longitude).toBeCloseTo(-182, 6);
+  });
+
+  it('unwraps an eastward crossing so the path stays continuous', () => {
+    const points = [
+      { latitude: 10, longitude: 178 },
+      { latitude: 10, longitude: -175 },
+    ];
+    const result = unwrapLongitudes(points);
+    expect(result[0].longitude).toBe(178);
+    expect(result[1].longitude).toBeCloseTo(185, 6);
+  });
+
+  it('handles an empty array', () => {
+    expect(unwrapLongitudes([])).toEqual([]);
   });
 });
