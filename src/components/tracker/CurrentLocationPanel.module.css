@@ -40,3 +40,13 @@
   font-size: 0.78rem;
   color: var(--color-text-muted);
 }
+
+.nextArrival {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.nextArrival strong {
+  color: var(--color-text);
+}

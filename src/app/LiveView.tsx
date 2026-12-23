@@ -48,7 +48,7 @@ export function LiveView({ trackingState, route, journeyWindow }: LiveViewProps)
 
       <div className={styles.overlay}>
         <h1>🐹 Santa Guinea Pig is on the move!</h1>
-        <CurrentLocationPanel trackingState={trackingState} />
+        <CurrentLocationPanel trackingState={trackingState} route={route} />
         <StatisticsDashboard statistics={statistics} definitions={trackerConfig.statisticsSettings} />
         <NewsFeed items={newsFeed} />
       </div>
