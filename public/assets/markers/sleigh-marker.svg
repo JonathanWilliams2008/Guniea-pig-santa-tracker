@@ -1,9 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Santa Guinea Pig's sleigh">
-  <ellipse cx="24" cy="34" rx="18" ry="6" fill="#0b2545" opacity="0.35"/>
-  <path d="M8 30 Q6 20 16 18 L34 18 Q40 18 40 26 L40 30 Z" fill="#c1272d" stroke="#7a1115" stroke-width="1.5"/>
-  <circle cx="16" cy="22" r="7" fill="#b5651d"/>
-  <circle cx="13" cy="20" r="1.4" fill="#1a1a1a"/>
-  <circle cx="18" cy="26" r="1.6" fill="#fff"/>
-  <path d="M8 30 Q4 31 4 34" stroke="#7a1115" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M40 30 Q44 31 44 34" stroke="#7a1115" stroke-width="2" fill="none" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Santa Guinea Pig sitting in a pile of hay on his sleigh">
+  <ellipse cx="24" cy="40" rx="18" ry="4.5" fill="#0b2545" opacity="0.35"/>
+  <!-- sleigh runners -->
+  <path d="M6 34 Q4 38 8 39 L40 39 Q44 38 42 34" fill="none" stroke="#7a1115" stroke-width="2" stroke-linecap="round"/>
+  <path d="M8 34 Q4 33 4 29" stroke="#7a1115" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M40 34 Q44 33 44 29" stroke="#7a1115" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- sleigh body -->
+  <path d="M6 32 Q4 20 14 18 L34 18 Q42 18 42 26 L42 32 Z" fill="#c1272d" stroke="#7a1115" stroke-width="1.5"/>
+  <!-- pile of hay, peeking out either side of the passenger -->
+  <path d="M9 23 Q10 16 15 19 Q16 13 20 18 Z" fill="#e3b23c"/>
+  <path d="M10 22 L13 16 M16 21 L18 14" stroke="#b88a1f" stroke-width="1" stroke-linecap="round"/>
+  <path d="M28 20 Q30 13 33 18 Q36 14 38 20 Q39 23 36 24 L29 24 Z" fill="#e3b23c"/>
+  <path d="M31 19 L32 13 M35 19 L37 15" stroke="#b88a1f" stroke-width="1" stroke-linecap="round"/>
+  <path d="M14 25 Q24 29 34 25 L34 27 Q24 31 14 27 Z" fill="#e3b23c"/>
+  <!-- Santa Guinea Pig sitting on the hay -->
+  <ellipse cx="22" cy="19" rx="8" ry="5.5" fill="#c1272d"/>
+  <circle cx="27" cy="17" r="1.2" fill="#1a1a1a"/>
+  <ellipse cx="30" cy="19.5" rx="1.8" ry="1.4" fill="#5a2d0c"/>
+  <path d="M19 14 Q20 8 27 10 Q23 11 21 15 Z" fill="#c1272d"/>
+  <circle cx="27" cy="10" r="1.6" fill="#f7f9fc"/>
+  <rect x="17.5" y="12.5" width="6.5" height="2.4" rx="1.2" fill="#f7f9fc"/>
+  <rect x="15" y="22" width="4.5" height="6" rx="2" fill="#8a5a2b"/>
 </svg>

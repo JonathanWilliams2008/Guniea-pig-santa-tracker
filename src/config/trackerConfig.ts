@@ -17,8 +17,6 @@ export const trackerConfig: TrackerConfiguration = {
   mapStyle: 'mapbox://styles/mapbox/dark-v11',
   assetManifest,
   audioSettings: {
-    musicAssetKey: 'backgroundMusic',
-    defaultMusicVolume: 0.4,
     defaultSfxVolume: 0.6,
     startMuted: true,
   },
@@ -27,7 +25,7 @@ export const trackerConfig: TrackerConfiguration = {
     { key: 'distanceTravelledKm', label: 'Distance Travelled', unit: 'km', precision: 0 },
     { key: 'countriesVisited', label: 'Countries Visited', unit: '', precision: 0 },
     { key: 'citiesVisited', label: 'Cities Visited', unit: '', precision: 0 },
-    { key: 'reindeerSnacksConsumed', label: 'Reindeer Snacks Consumed', unit: '', precision: 0 },
+    { key: 'reindeerSnacksConsumed', label: 'Carrots Eaten', unit: '', precision: 0 },
     { key: 'hayConsumedKg', label: 'Hay Consumed', unit: 'kg', precision: 1 },
   ],
   themeSettings: {

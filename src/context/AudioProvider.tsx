@@ -9,7 +9,7 @@ export interface AudioProviderProps {
   children: ReactNode;
 }
 
-/** Provides a single shared audio engine instance to the whole app, so background music keeps playing across phase/view changes. */
+/** Provides a single shared audio engine instance to the whole app. */
 export function AudioProvider({ assetManifest, audioSettings, children }: AudioProviderProps) {
   const engine = useAudioEngine(assetManifest, audioSettings);
   return <AudioContext value={engine}>{children}</AudioContext>;

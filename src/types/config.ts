@@ -10,8 +10,6 @@ export interface AssetManifest {
 }
 
 export interface AudioSettings {
-  musicAssetKey: string;
-  defaultMusicVolume: number;
   defaultSfxVolume: number;
   startMuted: boolean;
 }

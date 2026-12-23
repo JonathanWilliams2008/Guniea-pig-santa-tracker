@@ -7,22 +7,19 @@ const assetManifest: AssetManifest = {
   characters: {},
   markers: {},
   backgrounds: {},
-  audio: { backgroundMusic: '/assets/audio/jingle-loop.mp3', sleighBells: '/assets/audio/sleigh-bells.mp3' },
+  audio: { sleighBells: '/assets/audio/sleigh-bells.mp3' },
   placeholders: { character: '/placeholder.svg', marker: '/placeholder.svg' },
 };
 
 const audioSettings: AudioSettings = {
-  musicAssetKey: 'backgroundMusic',
-  defaultMusicVolume: 0.4,
   defaultSfxVolume: 0.6,
   startMuted: true,
 };
 
 describe('useAudioEngine', () => {
-  it('starts muted and at the configured default volumes', () => {
+  it('starts muted and at the configured default sfx volume', () => {
     const { result } = renderHook(() => useAudioEngine(assetManifest, audioSettings));
     expect(result.current.muted).toBe(true);
-    expect(result.current.musicVolume).toBe(0.4);
     expect(result.current.sfxVolume).toBe(0.6);
   });
 
@@ -34,11 +31,9 @@ describe('useAudioEngine', () => {
     expect(result.current.muted).toBe(true);
   });
 
-  it('updates music and sfx volume independently', () => {
+  it('updates sfx volume', () => {
     const { result } = renderHook(() => useAudioEngine(assetManifest, audioSettings));
-    act(() => result.current.setMusicVolume(0.1));
     act(() => result.current.setSfxVolume(0.9));
-    expect(result.current.musicVolume).toBe(0.1);
     expect(result.current.sfxVolume).toBe(0.9);
   });
 

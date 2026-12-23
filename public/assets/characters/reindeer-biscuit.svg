@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Biscuit the reindeer guinea pig">
   <rect width="160" height="160" rx="16" fill="#13315c"/>
-  <ellipse cx="80" cy="108" rx="42" ry="32" fill="#c98a4b"/>
-  <ellipse cx="80" cy="66" rx="32" ry="27" fill="#deab6e"/>
-  <path d="M58 44 L50 20 M102 44 L110 20" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round" fill="none"/>
-  <circle cx="68" cy="64" r="4" fill="#1a1a1a"/>
-  <circle cx="92" cy="64" r="4" fill="#1a1a1a"/>
-  <circle cx="80" cy="78" r="6" fill="#c1272d"/>
+  <!-- body: horizontal oval, side view, facing right -->
+  <ellipse cx="80" cy="92" rx="56" ry="30" fill="#c98a4b"/>
+  <ellipse cx="60" cy="80" rx="30" ry="20" fill="#deab6e" opacity="0.6"/>
+  <!-- ear -->
+  <ellipse cx="108" cy="62" rx="10" ry="13" fill="#8a5a2b" transform="rotate(-18 108 62)"/>
+  <ellipse cx="108" cy="62" rx="5" ry="8" fill="#5a3b1c" transform="rotate(-18 108 62)"/>
+  <!-- eye -->
+  <circle cx="118" cy="80" r="5" fill="#1a1a1a"/>
+  <circle cx="120" cy="78" r="1.6" fill="#f7f9fc"/>
+  <!-- nose -->
+  <ellipse cx="135" cy="92" rx="6" ry="4.5" fill="#5a2d0c"/>
+  <!-- feet -->
+  <rect x="48" y="112" width="14" height="18" rx="6" fill="#8a5a2b"/>
+  <rect x="96" y="112" width="14" height="18" rx="6" fill="#8a5a2b"/>
 </svg>
