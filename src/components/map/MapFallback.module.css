@@ -21,3 +21,12 @@
 .card p {
   color: var(--color-text-muted);
 }
+
+@media (max-width: 640px) {
+  /* LiveView's info overlay can occupy up to 50svh on small screens;
+     anchor the fallback card below it instead of centering through it. */
+  .fallback {
+    align-items: flex-start;
+    padding-top: calc(50svh + 1rem);
+  }
+}

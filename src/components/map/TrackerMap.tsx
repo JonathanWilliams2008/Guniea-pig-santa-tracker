@@ -43,7 +43,6 @@ export function TrackerMap({ route, journeyWindow, mapStyle, assetManifest, onSe
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
-  const popupRef = useRef<mapboxgl.Popup | null>(null);
   const routeByIdRef = useRef<Map<string, RouteStop>>(new Map());
   const [mapError, setMapError] = useState<'load-error' | null>(null);
   const [mapReady, setMapReady] = useState(false);
@@ -111,13 +110,6 @@ export function TrackerMap({ route, journeyWindow, mapStyle, assetManifest, onSe
         const id = feature?.properties?.id as string | undefined;
         const stop = id ? routeByIdRef.current.get(id) : undefined;
         if (!stop) return;
-
-        popupRef.current?.remove();
-        popupRef.current = new mapboxgl.Popup({ closeButton: true, offset: 12 })
-          .setLngLat([stop.longitude, stop.latitude])
-          .setHTML(`<strong>${stop.city}, ${stop.country}</strong><p>${stop.description}</p>`)
-          .addTo(map);
-
         onSelectStop?.(stop);
       });
 
@@ -133,7 +125,6 @@ export function TrackerMap({ route, journeyWindow, mapStyle, assetManifest, onSe
 
     return () => {
       markerRef.current?.remove();
-      popupRef.current?.remove();
       map.remove();
       mapRef.current = null;
       setMapReady(false);

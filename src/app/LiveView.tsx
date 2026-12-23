@@ -1,6 +1,10 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import type { JourneyWindow, RouteStop, TrackingState } from '../types';
 import { trackerConfig } from '../config/trackerConfig';
+import { calculateStatistics } from '../services/statistics';
+import { CurrentLocationPanel } from '../components/tracker/CurrentLocationPanel';
+import { StatisticsDashboard } from '../components/dashboard/StatisticsDashboard';
+import { DestinationNews } from '../components/news/DestinationNews';
 import styles from './LiveView.module.css';
 
 // Mapbox GL JS is a large dependency — loading it lazily keeps it out of the
@@ -14,8 +18,8 @@ export interface LiveViewProps {
 }
 
 export function LiveView({ trackingState, route, journeyWindow }: LiveViewProps) {
-  const { previousStop, nextStop, segmentProgress, overallProgress } = trackingState;
-  const atStop = previousStop.id === nextStop.id;
+  const [selectedStop, setSelectedStop] = useState<RouteStop | null>(null);
+  const statistics = useMemo(() => calculateStatistics(route, trackingState), [route, trackingState]);
 
   return (
     <div className={styles.view}>
@@ -25,17 +29,17 @@ export function LiveView({ trackingState, route, journeyWindow }: LiveViewProps)
           journeyWindow={journeyWindow}
           mapStyle={trackerConfig.mapStyle}
           assetManifest={trackerConfig.assetManifest}
+          onSelectStop={setSelectedStop}
         />
       </Suspense>
+
       <div className={styles.overlay}>
         <h1>🐹 Santa Guinea Pig is on the move!</h1>
-        <p>
-          {atStop
-            ? `Currently stopped in ${previousStop.city}, ${previousStop.country}.`
-            : `Travelling from ${previousStop.city} to ${nextStop.city} (${Math.round(segmentProgress * 100)}% of the way there).`}
-        </p>
-        <p>Overall journey progress: {Math.round(overallProgress * 100)}%</p>
+        <CurrentLocationPanel trackingState={trackingState} />
+        <StatisticsDashboard statistics={statistics} definitions={trackerConfig.statisticsSettings} />
       </div>
+
+      {selectedStop ? <DestinationNews stop={selectedStop} onClose={() => setSelectedStop(null)} /> : null}
     </div>
   );
 }

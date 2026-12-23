@@ -9,7 +9,12 @@
   top: 1rem;
   left: 1rem;
   z-index: 1;
-  max-width: 24rem;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   background: var(--color-panel-bg);
   border: 1px solid var(--color-panel-border);
   border-radius: 0.75rem;
@@ -17,12 +22,8 @@
 }
 
 .overlay h1 {
-  font-size: 1.25rem;
-  margin-bottom: 0.25rem;
-}
-
-.overlay p {
-  margin: 0.25rem 0 0;
+  font-size: 1.15rem;
+  margin: 0;
 }
 
 .mapLoading {
@@ -37,6 +38,7 @@
   .overlay {
     left: 0.5rem;
     right: 0.5rem;
-    max-width: none;
+    width: auto;
+    max-height: 50svh;
   }
 }
