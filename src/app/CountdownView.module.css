@@ -1,18 +1,15 @@
-.shell {
+.view {
   min-height: 100svh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
   text-align: center;
-  padding: 2rem;
 }
 
-.shell h1 {
-  font-size: clamp(1.75rem, 5vw, 3rem);
-}
-
-.shell p {
+.tagline {
   color: var(--color-text-muted);
-  max-width: 40ch;
-  margin: 0 auto;
+  max-width: 48ch;
 }
