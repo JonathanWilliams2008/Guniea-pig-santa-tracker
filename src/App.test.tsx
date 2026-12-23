@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -28,5 +28,20 @@ describe('App', () => {
     render(<App />);
     expect(screen.getByText(/made it home/i)).toBeInTheDocument();
     expect(screen.getByRole('timer')).toBeInTheDocument();
+  });
+
+  it('lets a visitor go home from the live tracker and back again', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-24T18:00:00Z'));
+    render(<App />);
+    expect(screen.getByText(/on the move/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /go to the home screen/i }));
+    expect(screen.queryByText(/on the move/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/delivering presents right now/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /view live tracker/i }));
+    expect(screen.getByText(/on the move/i)).toBeInTheDocument();
+    expect(screen.queryByText(/delivering presents right now/i)).not.toBeInTheDocument();
   });
 });
