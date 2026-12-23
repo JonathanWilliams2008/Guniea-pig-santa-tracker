@@ -7,7 +7,7 @@ import type { Character } from '../../types';
 export const characters: Character[] = [
   {
     id: 'santa-guinea-pig',
-    name: 'Santa Guinea Pig',
+    name: 'Guinea Santa',
     role: 'Head of Christmas Operations, North Pole Hutch',
     biography:
       "Once a humble hutch-dweller with a passion for hoarding hay, Santa Guinea Pig now leads the world's most ambitious overnight delivery operation. He insists the beard is real. It is, in fact, extremely fluffy fur.",
@@ -28,7 +28,7 @@ export const characters: Character[] = [
     biography:
       'Biscuit has pulled the sleigh for eleven consecutive years and treats every flight like a personal fitness challenge. Famously competitive about wind speed.',
     funFacts: ['Keeps a running personal best for fastest Pacific crossing.', 'Allergic to being told to slow down.'],
-    personality: 'Determined, a little smug about antler size.',
+    personality: 'Determined, a little smug about whisker size.',
     imageAssetKey: 'characters.reindeerBiscuit',
     displayOrder: 1,
     isActive: true,
@@ -62,8 +62,8 @@ export const characters: Character[] = [
     name: 'Nibbles',
     role: 'Snack Logistics Officer',
     biography:
-      'Nibbles is responsible for provisioning every reindeer snack break, a job she takes with the gravity of a national security briefing.',
-    funFacts: ['Maintains a spreadsheet of hay quality by country.', 'Has strong, frequently shared opinions about carrot freshness.'],
+      'Nibbles is responsible for provisioning every reindeer snack break, a job she takes with the gravity of a national security briefing. He is very fat.',
+    funFacts: ['Maintains a spreadsheet of hay quality by country.', 'Only likes people who feed him.'],
     personality: 'Organised, opinionated, allergic to running out of snacks.',
     imageAssetKey: 'characters.reindeerNibbles',
     displayOrder: 4,
