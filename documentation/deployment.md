@@ -13,9 +13,12 @@ journey changes.
 2. Add the `VITE_MAPBOX_TOKEN` repository secret — see
    [`mapbox-setup.md`](./mapbox-setup.md).
 3. Confirm the Vite `base` path in `vite.config.ts` matches the repository
-   name (it defaults to `/guniea-pig-santa-tracker/`). If the repository is
-   renamed, or the site moves to a custom domain, update it (or set the
-   `BASE_PATH` env var in the workflow) to match.
+   name **exactly, including letter case** (it defaults to
+   `/Guniea-pig-santa-tracker/`). GitHub Pages serves asset paths
+   case-sensitively, so a mismatched case here loads the page but 404s
+   every JS/CSS asset — a blank white screen rather than an error.
+   If the repository is renamed, or the site moves to a custom domain,
+   update it (or set the `BASE_PATH` env var in the workflow) to match.
 
 ## Normal deployment
 
@@ -40,7 +43,7 @@ Because the journey is static, version-controlled data:
 
 ```bash
 git clone <repo-url>
-cd guniea-pig-santa-tracker
+cd Guniea-pig-santa-tracker
 npm ci
 cp .env.example .env.local   # add a Mapbox token for local map testing
 npm test

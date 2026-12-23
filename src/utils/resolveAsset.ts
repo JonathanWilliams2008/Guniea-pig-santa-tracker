@@ -5,7 +5,7 @@ const ABSOLUTE_URL_PATTERN = /^[a-z][a-z0-9+.-]*:/i;
 /**
  * Prefixes a manifest-relative asset path (e.g. "/assets/foo.svg") with the
  * app's configured base URL (`vite.config.ts`'s `base`, e.g.
- * "/guniea-pig-santa-tracker/"), so assets resolve correctly once deployed
+ * "/Guniea-pig-santa-tracker/"), so assets resolve correctly once deployed
  * under a sub-path rather than domain root. Fully-qualified URLs (http(s),
  * data:, etc.) are left untouched.
  */
