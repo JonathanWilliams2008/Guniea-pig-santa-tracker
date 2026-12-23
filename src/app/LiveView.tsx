@@ -18,9 +18,10 @@ export interface LiveViewProps {
   trackingState: TrackingState;
   route: RouteStop[];
   journeyWindow: JourneyWindow;
+  onGoHome: () => void;
 }
 
-export function LiveView({ trackingState, route, journeyWindow }: LiveViewProps) {
+export function LiveView({ trackingState, route, journeyWindow, onGoHome }: LiveViewProps) {
   const [selectedStop, setSelectedStop] = useState<RouteStop | null>(null);
   const statistics = useMemo(() => calculateStatistics(route, trackingState), [route, trackingState]);
   const newsFeed = useMemo(
@@ -47,7 +48,12 @@ export function LiveView({ trackingState, route, journeyWindow }: LiveViewProps)
       </Suspense>
 
       <div className={styles.overlay}>
-        <h1>🐹 Santa Guinea Pig is on the move!</h1>
+        <div className={styles.header}>
+          <h1>🐹 Santa Guinea Pig is on the move!</h1>
+          <button type="button" className={styles.homeButton} onClick={onGoHome} aria-label="Go to the home screen">
+            🏠 Home
+          </button>
+        </div>
         <CurrentLocationPanel trackingState={trackingState} route={route} />
         <StatisticsDashboard statistics={statistics} definitions={trackerConfig.statisticsSettings} />
         <NewsFeed items={newsFeed} />
