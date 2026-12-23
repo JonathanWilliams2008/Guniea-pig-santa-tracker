@@ -6,6 +6,14 @@
   gap: 1.5rem;
   padding: 2.5rem 1rem;
   text-align: center;
+  background-image: var(--bg-night-sky, none);
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+.hero {
+  width: min(32rem, 100%);
+  height: auto;
 }
 
 .tagline {

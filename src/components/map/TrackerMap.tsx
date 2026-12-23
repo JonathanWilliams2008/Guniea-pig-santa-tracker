@@ -8,6 +8,7 @@ import { env, isMapboxConfigured } from '../../config/env';
 import { useAnimationFrame } from '../../hooks/useAnimationFrame';
 import { createSantaMarkerElement } from './SantaMarker';
 import { MapFallback } from './MapFallback';
+import { resolveAsset } from '../../utils/resolveAsset';
 import styles from './TrackerMap.module.css';
 
 export interface TrackerMapProps {
@@ -66,7 +67,8 @@ export function TrackerMap({ route, journeyWindow, mapStyle, assetManifest, onSe
     });
     mapRef.current = map;
 
-    map.addControl(new mapboxgl.NavigationControl(), 'top-right');
+    // bottom-right, not top-right, so it doesn't collide with the fixed AudioControls widget there.
+    map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
 
     map.on('error', () => setMapError('load-error'));
 
@@ -114,7 +116,7 @@ export function TrackerMap({ route, journeyWindow, mapStyle, assetManifest, onSe
       });
 
       markerRef.current = new mapboxgl.Marker({
-        element: createSantaMarkerElement(assetManifest.markers.sleigh, "Santa Guinea Pig's sleigh"),
+        element: createSantaMarkerElement(resolveAsset(assetManifest, 'markers.sleigh'), "Santa Guinea Pig's sleigh"),
         anchor: 'center',
       })
         .setLngLat([route[0]?.longitude ?? 0, route[0]?.latitude ?? 0])

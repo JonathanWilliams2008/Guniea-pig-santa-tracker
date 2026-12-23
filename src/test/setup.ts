@@ -1,6 +1,19 @@
 import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
 
+// jsdom doesn't implement real media playback; without this, every
+// HTMLMediaElement.play()/pause() call logs a noisy "not implemented" error
+// and returns undefined instead of a promise, which the audio engine relies
+// on for its autoplay-rejection handling.
+Object.defineProperty(window.HTMLMediaElement.prototype, 'play', {
+  configurable: true,
+  value: vi.fn().mockResolvedValue(undefined),
+});
+Object.defineProperty(window.HTMLMediaElement.prototype, 'pause', {
+  configurable: true,
+  value: vi.fn(),
+});
+
 // mapbox-gl requires a real WebGL context and does Blob/Worker setup at
 // import time that jsdom cannot support. Components are expected to guard
 // real map creation behind a configured access token (see

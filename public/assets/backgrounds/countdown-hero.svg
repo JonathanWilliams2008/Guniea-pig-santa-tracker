@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" role="img" aria-label="Santa Guinea Pig's sleigh flying over a starry night sky">
+  <circle cx="40" cy="25" r="1.4" fill="#f7f9fc" opacity="0.8"/>
+  <circle cx="90" cy="15" r="1" fill="#f7f9fc" opacity="0.6"/>
+  <circle cx="330" cy="20" r="1.6" fill="#f2b705" opacity="0.7"/>
+  <circle cx="370" cy="40" r="1" fill="#f7f9fc" opacity="0.6"/>
+  <circle cx="200" cy="12" r="1.2" fill="#f7f9fc" opacity="0.7"/>
+  <circle cx="270" cy="30" r="1" fill="#f7f9fc" opacity="0.5"/>
+
+  <path d="M120 95 Q140 70 190 75 L300 75 Q320 75 320 95 L320 105 Q320 112 312 112 L130 112 Q120 112 120 100 Z" fill="#c1272d"/>
+  <path d="M300 75 Q320 55 345 60 L345 90 Q345 95 340 95 L310 95 Z" fill="#b5651d"/>
+  <circle cx="150" cy="118" r="12" fill="#061427"/>
+  <circle cx="260" cy="118" r="12" fill="#061427"/>
+
+  <ellipse cx="230" cy="62" rx="22" ry="18" fill="#b5651d"/>
+  <path d="M202 52 Q230 24 258 52 Q258 36 230 30 Q202 36 202 52Z" fill="#f7f9fc"/>
+  <circle cx="230" cy="32" r="5" fill="#f7f9fc"/>
+  <circle cx="221" cy="60" r="3" fill="#1a1a1a"/>
+  <circle cx="239" cy="60" r="3" fill="#1a1a1a"/>
+
+  <path d="M118 100 Q90 90 70 100" stroke="#f2b705" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M118 108 Q85 102 60 112" stroke="#f2b705" stroke-width="2" fill="none" opacity="0.6"/>
+</svg>

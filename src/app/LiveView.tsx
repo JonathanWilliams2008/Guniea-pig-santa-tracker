@@ -3,6 +3,7 @@ import type { JourneyWindow, RouteStop, TrackingState } from '../types';
 import { trackerConfig } from '../config/trackerConfig';
 import { calculateStatistics } from '../services/statistics';
 import { generateArrivalNews, generateNewsFeed } from '../services/news';
+import { useJourneySoundEffects } from '../hooks/useJourneySoundEffects';
 import { CurrentLocationPanel } from '../components/tracker/CurrentLocationPanel';
 import { StatisticsDashboard } from '../components/dashboard/StatisticsDashboard';
 import { DestinationNews } from '../components/news/DestinationNews';
@@ -30,6 +31,8 @@ export function LiveView({ trackingState, route, journeyWindow }: LiveViewProps)
     if (!selectedStop) return null;
     return selectedStop.arrivalOffsetSeconds <= trackingState.elapsedSeconds ? generateArrivalNews(selectedStop, route) : null;
   }, [selectedStop, route, trackingState.elapsedSeconds]);
+
+  useJourneySoundEffects(route, trackingState, newsFeed);
 
   return (
     <div className={styles.view}>
