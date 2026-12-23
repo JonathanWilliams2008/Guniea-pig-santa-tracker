@@ -26,8 +26,6 @@ describe('useJourneySoundEffects', () => {
     vi.spyOn(AudioContextModule, 'useAudio').mockReturnValue({
       muted: false,
       toggleMuted: vi.fn(),
-      musicVolume: 0.4,
-      setMusicVolume: vi.fn(),
       sfxVolume: 0.6,
       setSfxVolume: vi.fn(),
       playSfx,
@@ -46,8 +44,6 @@ describe('useJourneySoundEffects', () => {
     vi.spyOn(AudioContextModule, 'useAudio').mockReturnValue({
       muted: false,
       toggleMuted: vi.fn(),
-      musicVolume: 0.4,
-      setMusicVolume: vi.fn(),
       sfxVolume: 0.6,
       setSfxVolume: vi.fn(),
       playSfx,
@@ -70,8 +66,6 @@ describe('useJourneySoundEffects', () => {
     vi.spyOn(AudioContextModule, 'useAudio').mockReturnValue({
       muted: false,
       toggleMuted: vi.fn(),
-      musicVolume: 0.4,
-      setMusicVolume: vi.fn(),
       sfxVolume: 0.6,
       setSfxVolume: vi.fn(),
       playSfx,

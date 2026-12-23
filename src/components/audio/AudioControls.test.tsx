@@ -8,13 +8,11 @@ const assetManifest: AssetManifest = {
   characters: {},
   markers: {},
   backgrounds: {},
-  audio: { backgroundMusic: '/assets/audio/jingle-loop.mp3' },
+  audio: { sleighBells: '/assets/audio/sleigh-bells.mp3' },
   placeholders: { character: '/placeholder.svg', marker: '/placeholder.svg' },
 };
 
 const audioSettings: AudioSettings = {
-  musicAssetKey: 'backgroundMusic',
-  defaultMusicVolume: 0.4,
   defaultSfxVolume: 0.6,
   startMuted: true,
 };
@@ -39,9 +37,8 @@ describe('AudioControls', () => {
     expect(screen.getByRole('button', { name: 'Mute sound' })).toBeInTheDocument();
   });
 
-  it('exposes music and effects volume sliders', () => {
+  it('exposes an effects volume slider', () => {
     renderControls();
-    expect(screen.getByLabelText('Music volume')).toHaveValue('0.4');
     expect(screen.getByLabelText('Sound effects volume')).toHaveValue('0.6');
   });
 });

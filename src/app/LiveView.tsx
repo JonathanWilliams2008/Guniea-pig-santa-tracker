@@ -49,7 +49,7 @@ export function LiveView({ trackingState, route, journeyWindow, onGoHome }: Live
 
       <div className={styles.overlay}>
         <div className={styles.header}>
-          <h1>🐹 Santa Guinea Pig is on the move!</h1>
+          <h1>🐹 Guinea Santa is on the move!</h1>
           <button type="button" className={styles.homeButton} onClick={onGoHome} aria-label="Go to the home screen">
             🏠 Home
           </button>

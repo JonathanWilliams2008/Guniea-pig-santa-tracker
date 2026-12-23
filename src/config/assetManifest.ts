@@ -23,7 +23,6 @@ export const assetManifest: AssetManifest = {
     nightSky: '/assets/backgrounds/night-sky.svg',
   },
   audio: {
-    backgroundMusic: '/assets/audio/jingle-loop.mp3',
     sleighBells: '/assets/audio/sleigh-bells.mp3',
     squeakChime: '/assets/audio/squeak-chime.mp3',
     newsAlert: '/assets/audio/news-alert.mp3',
