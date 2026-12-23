@@ -57,80 +57,99 @@ export function TrackerMap({ route, journeyWindow, mapStyle, assetManifest, onSe
   useEffect(() => {
     if (!isMapboxConfigured() || !containerRef.current) return undefined;
 
-    mapboxgl.accessToken = env.mapboxToken;
-    const map = new mapboxgl.Map({
-      container: containerRef.current,
-      style: mapStyle,
-      center: [0, 15],
-      zoom: 1.2,
-      attributionControl: true,
-    });
-    mapRef.current = map;
-
-    // bottom-right, not top-right, so it doesn't collide with the fixed AudioControls widget there.
-    map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
-
-    map.on('error', () => setMapError('load-error'));
-
-    map.on('load', () => {
-      map.addSource(TRAVELLED_SOURCE_ID, { type: 'geojson', data: lineFeature([]) });
-      map.addSource(UPCOMING_SOURCE_ID, { type: 'geojson', data: lineFeature([]) });
-      map.addSource(DESTINATIONS_SOURCE_ID, { type: 'geojson', data: destinationsFeatureCollection(route) });
-
-      map.addLayer({
-        id: 'upcoming-route-layer',
-        type: 'line',
-        source: UPCOMING_SOURCE_ID,
-        paint: { 'line-color': '#aebbd1', 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': 0.7 },
+    // Mapbox GL's constructor and its synchronous setup (WebGL context
+    // creation, control registration) can throw outright on an
+    // unsupported/misconfigured browser — this was never exercised against a
+    // real token before shipping, so fail into the same graceful fallback
+    // used for network/style-load errors, rather than letting the whole
+    // page silently unmount with nothing rendered (React's default for an
+    // uncaught error with no error boundary above it).
+    try {
+      mapboxgl.accessToken = env.mapboxToken;
+      const map = new mapboxgl.Map({
+        container: containerRef.current,
+        style: mapStyle,
+        center: [0, 15],
+        zoom: 1.2,
+        attributionControl: true,
       });
-      map.addLayer({
-        id: 'travelled-route-layer',
-        type: 'line',
-        source: TRAVELLED_SOURCE_ID,
-        paint: { 'line-color': '#f2b705', 'line-width': 3 },
-      });
-      map.addLayer({
-        id: DESTINATIONS_LAYER_ID,
-        type: 'circle',
-        source: DESTINATIONS_SOURCE_ID,
-        paint: {
-          'circle-radius': 4,
-          'circle-color': '#2e8b57',
-          'circle-stroke-width': 1,
-          'circle-stroke-color': '#163f2a',
-        },
+      mapRef.current = map;
+
+      // bottom-right, not top-right, so it doesn't collide with the fixed AudioControls widget there.
+      map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
+
+      map.on('error', () => setMapError('load-error'));
+
+      map.on('load', () => {
+        try {
+          map.addSource(TRAVELLED_SOURCE_ID, { type: 'geojson', data: lineFeature([]) });
+          map.addSource(UPCOMING_SOURCE_ID, { type: 'geojson', data: lineFeature([]) });
+          map.addSource(DESTINATIONS_SOURCE_ID, { type: 'geojson', data: destinationsFeatureCollection(route) });
+
+          map.addLayer({
+            id: 'upcoming-route-layer',
+            type: 'line',
+            source: UPCOMING_SOURCE_ID,
+            paint: { 'line-color': '#aebbd1', 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': 0.7 },
+          });
+          map.addLayer({
+            id: 'travelled-route-layer',
+            type: 'line',
+            source: TRAVELLED_SOURCE_ID,
+            paint: { 'line-color': '#f2b705', 'line-width': 3 },
+          });
+          map.addLayer({
+            id: DESTINATIONS_LAYER_ID,
+            type: 'circle',
+            source: DESTINATIONS_SOURCE_ID,
+            paint: {
+              'circle-radius': 4,
+              'circle-color': '#2e8b57',
+              'circle-stroke-width': 1,
+              'circle-stroke-color': '#163f2a',
+            },
+          });
+
+          map.on('mouseenter', DESTINATIONS_LAYER_ID, () => {
+            map.getCanvas().style.cursor = 'pointer';
+          });
+          map.on('mouseleave', DESTINATIONS_LAYER_ID, () => {
+            map.getCanvas().style.cursor = '';
+          });
+          map.on('click', DESTINATIONS_LAYER_ID, (e) => {
+            const feature = e.features?.[0];
+            const id = feature?.properties?.id as string | undefined;
+            const stop = id ? routeByIdRef.current.get(id) : undefined;
+            if (!stop) return;
+            onSelectStop?.(stop);
+          });
+
+          markerRef.current = new mapboxgl.Marker({
+            element: createSantaMarkerElement(resolveAsset(assetManifest, 'markers.sleigh'), "Santa Guinea Pig's sleigh"),
+            anchor: 'center',
+          })
+            .setLngLat([route[0]?.longitude ?? 0, route[0]?.latitude ?? 0])
+            .addTo(map);
+
+          setMapReady(true);
+        } catch {
+          setMapError('load-error');
+        }
       });
 
-      map.on('mouseenter', DESTINATIONS_LAYER_ID, () => {
-        map.getCanvas().style.cursor = 'pointer';
-      });
-      map.on('mouseleave', DESTINATIONS_LAYER_ID, () => {
-        map.getCanvas().style.cursor = '';
-      });
-      map.on('click', DESTINATIONS_LAYER_ID, (e) => {
-        const feature = e.features?.[0];
-        const id = feature?.properties?.id as string | undefined;
-        const stop = id ? routeByIdRef.current.get(id) : undefined;
-        if (!stop) return;
-        onSelectStop?.(stop);
-      });
-
-      markerRef.current = new mapboxgl.Marker({
-        element: createSantaMarkerElement(resolveAsset(assetManifest, 'markers.sleigh'), "Santa Guinea Pig's sleigh"),
-        anchor: 'center',
-      })
-        .setLngLat([route[0]?.longitude ?? 0, route[0]?.latitude ?? 0])
-        .addTo(map);
-
-      setMapReady(true);
-    });
-
-    return () => {
-      markerRef.current?.remove();
-      map.remove();
-      mapRef.current = null;
-      setMapReady(false);
-    };
+      return () => {
+        markerRef.current?.remove();
+        map.remove();
+        mapRef.current = null;
+        setMapReady(false);
+      };
+    } catch {
+      // A synchronous throw from the constructor/setup above is the "event"
+      // here — there is nothing else to defer this to.
+      // eslint-disable-next-line react/set-state-in-effect
+      setMapError('load-error');
+      return undefined;
+    }
     // Style/route identity intentionally not re-triggering teardown; the map is created once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
