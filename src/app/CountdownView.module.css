@@ -1,0 +1,34 @@
+.view {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  background-image: var(--bg-night-sky, none);
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+.hero {
+  width: min(32rem, 100%);
+  height: auto;
+}
+
+.tagline {
+  color: var(--color-text-muted);
+  max-width: 48ch;
+}
+
+.characters {
+  width: min(64rem, 100%);
+  margin-top: 1rem;
+}
+
+.characterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}

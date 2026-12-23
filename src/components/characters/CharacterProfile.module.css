@@ -1,0 +1,46 @@
+.card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--color-panel-bg);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  text-align: left;
+}
+
+.portrait {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.65rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.role {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-gold);
+}
+
+.bio {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.funFacts {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.funFacts li + li {
+  margin-top: 0.2rem;
+}

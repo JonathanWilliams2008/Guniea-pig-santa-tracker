@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Santa Guinea Pig">
+  <rect width="160" height="160" rx="16" fill="#0b2545"/>
+  <ellipse cx="80" cy="108" rx="46" ry="34" fill="#c1272d"/>
+  <ellipse cx="80" cy="66" rx="34" ry="28" fill="#b5651d"/>
+  <path d="M46 56 Q80 20 114 56 Q114 36 80 28 Q46 36 46 56Z" fill="#f7f9fc"/>
+  <circle cx="80" cy="30" r="7" fill="#f7f9fc"/>
+  <circle cx="68" cy="64" r="4" fill="#1a1a1a"/>
+  <circle cx="92" cy="64" r="4" fill="#1a1a1a"/>
+  <ellipse cx="80" cy="76" rx="6" ry="4" fill="#5a2d0c"/>
+  <rect x="60" y="118" width="40" height="8" rx="4" fill="#f2b705"/>
+</svg>

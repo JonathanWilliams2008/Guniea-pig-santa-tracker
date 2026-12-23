@@ -1,0 +1,81 @@
+:root {
+  --color-night: #0b2545;
+  --color-night-deep: #061427;
+  --color-snow: #f7f9fc;
+  --color-santa-red: #c1272d;
+  --color-pine-green: #2e8b57;
+  --color-guinea-brown: #b5651d;
+  --color-gold: #f2b705;
+  --color-text: var(--color-snow);
+  --color-text-muted: #aebbd1;
+  --color-panel-bg: rgba(8, 28, 53, 0.96);
+  --color-panel-border: rgba(242, 183, 5, 0.35);
+  --focus-ring: #ffd166;
+
+  --font-heading: 'Baloo 2', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: radial-gradient(circle at 50% 0%, var(--color-night) 0%, var(--color-night-deep) 70%);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  margin: 0 0 0.5em;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-gold);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
