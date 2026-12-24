@@ -33,7 +33,14 @@
   margin: 0;
 }
 
-.homeButton {
+.headerButtons {
+  flex-shrink: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.homeButton,
+.expandButton {
   flex-shrink: 0;
   font: inherit;
   font-size: 0.8rem;
@@ -45,8 +52,21 @@
   cursor: pointer;
 }
 
-.homeButton:hover {
+.homeButton:hover,
+.expandButton:hover {
   background: rgba(255, 255, 255, 0.12);
+}
+
+/* The expand/collapse toggle only matters once the panel starts collapsing
+   itself on small screens (see the media query below); hidden otherwise. */
+.expandButton {
+  display: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .mapLoading {
@@ -64,6 +84,17 @@
     left: 0.5rem;
     right: 0.5rem;
     width: auto;
+    /* A cap, not a fixed height: collapsed, the box only takes the room its
+       (much shorter) visible content needs, so it stays out of the map's way. */
     max-height: calc(50svh - 2.25rem);
+  }
+
+  .expandButton {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .bodyCollapsed {
+    display: none;
   }
 }
